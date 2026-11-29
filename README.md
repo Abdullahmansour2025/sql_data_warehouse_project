@@ -90,13 +90,15 @@ sql_data_warehouse_project/
 ├── LICENSE                             # License information for the repository
 └── README.md                           # Project overview and instructions
 
----
+```
 
 ## 👤 Author & Contact
 
-**Abdullah Mansour**  
+**Abdullah Mansour** 
 *Junior Data Analyst | SQL Server, Power BI, Excel & Python*
 
 - **GitHub:** [@Abdullahmansour2025](https://github.com/Abdullahmansour2025)
+- **Portfolio:** [Live portfolio](https://files.instinct.com/7ryrdmoc9f61-abdullah-mansour-data-analyst-portfolio)
+- **LinkedIn:** [linkedin.com/in/abdullah-mansour-9607172b9](https://www.linkedin.com/in/abdullah-mansour-9607172b9/)
 - **Email:** [abdullahmansour.dev@gmail.com](mailto:abdullahmansour.dev@gmail.com)
 - **Location:** Giza / Cairo, Egypt
