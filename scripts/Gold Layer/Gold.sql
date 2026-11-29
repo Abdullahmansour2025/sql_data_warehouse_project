@@ -98,3 +98,97 @@ SELECT * from gold.dim_customers
 
  
 SELECT distinct gender from gold.dim_customers
+
+
+
+-- 
+
+
+SELECT 
+    pi.prd_id ,
+    pi.cat_id ,
+    pi.prd_key,
+    pi.prd_nm ,
+    pi.prd_cost,
+    pi.prd_start_dt ,
+    pi.prd_end_dt--,
+    --pc.CAT ,
+    --pc.SUBCAT,
+    --pc.MAINTENANCE
+from silver.crm_prd_info  pi 
+where prd_end_dt is null -- Filter out all historical data 
+
+--
+select prd_key ,count(*) from 
+(SELECT 
+    pi.prd_id ,
+    pi.cat_id ,
+    pi.prd_key,
+    pi.prd_nm ,
+    pi.prd_cost,
+    pi.prd_start_dt ,
+    pc.CAT ,
+    pc.SUBCAT,
+    pc.MAINTENANCE
+from silver.crm_prd_info  pi 
+LEFT JOIN silver.erp_PX_CAT_G1V2 pc
+on pi.cat_id = pc.ID
+where prd_end_dt is null )t-- Filter out all historical data 
+group by prd_key 
+having count(*) > 1
+
+go 
+
+
+CREATE view gold.dim_products as 
+SELECT 
+    ROW_NUMBER() OVER (ORDER BY pn.prd_start_dt, pn.prd_key) AS Product_Key,
+    pn.prd_id       AS Product_Id,
+    pn.prd_key      AS Product_Number,
+    pn.prd_nm       AS Product_Name,
+    pn.cat_id       AS Category_Id,
+    pc.CAT          AS Category, 
+    pc.SUBCAT       AS Subcategory,
+    pc.MAINTENANCE  AS Maintenance, 
+    pn.prd_cost     AS Cost,
+    pn.prd_line     AS Product_Line,
+    pn.prd_start_dt AS Start_Date
+FROM silver.crm_prd_info AS pn
+LEFT JOIN silver.erp_PX_CAT_G1V2 AS pc
+    ON pn.cat_id = pc.ID
+WHERE pn.prd_end_dt IS NULL; --Filter out all historical data
+
+go 
+
+
+CREATE view gold.fact_sales as 
+SELECT 
+    sd.sls_ord_num as order_number,
+    pr.Product_Key , 
+    cu.Customer_Key,
+    sd.sls_order_dt as order_date,
+    sd.sls_ship_dt as shipping_order ,
+    sd.sls_due_dt as due_Date,
+    sd.sls_sales as sales_Amount,
+    sd.sls_quantity as quantity,
+    sd.sls_price as price
+from silver.crm_sales_details sd 
+LEFT join gold.dim_products pr 
+on sd.sls_prd_key = pr.Product_number
+left join gold.dim_customers cu
+on sd.sls_cust_id = cu.Customer_id
+
+
+Go
+SELECT *
+from gold.dim_customers
+
+
+---foreign key integrity (dimensions)
+SELECT *
+from gold.fact_sales f
+left  JOIN gold.dim_customers c 
+on f.Customer_Key = c.Customer_Key 
+left JOIN gold.dim_products p 
+on f.Product_Key = p.Product_Key 
+where p.product_Key is null 
