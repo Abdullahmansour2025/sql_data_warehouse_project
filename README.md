@@ -59,36 +59,38 @@ The Gold layer is structured as a **Star Schema** centered around `gold.fact_sal
 
 ---
 
-## 📂 Repository Structure
+## Repository structure
 
-```text
+```
 sql_data_warehouse_project/
-│
-├── datasets/                           # Raw datasets used for the project (ERP and CRM)
-│
-├── docs/                               # Project documentation and architecture diagrams
-│   ├── data_architecture.drawio        # Draw.io file shows the project's architecture
-│   ├── data_architecture.png           # Visual diagram of the Medallion Architecture
-│   ├── data_catalog.md                 # Catalog of Gold layer datasets, field descriptions, and metadata
-│   ├── data_flow.drawio                # Draw.io file for the data flow diagram
-│   ├── data_flow.png                   # End-to-end data flow visualization
-│   ├── data_mart.drawio                # Draw.io file for the Gold Star Schema
-│   ├── data_mart.png                   # Star Schema diagram for the Sales Data Mart
-│   ├── integration_model.drawio        # Draw.io file for CRM & ERP integration logic
-│   ├── integration_model.png           # Visual diagram showing source table relationships
-│   └── naming_conventions.md           # Consistent naming guidelines for tables, columns, and schemas
-│
-├── scripts/                            # SQL scripts for ETL and transformations
-│   ├── bronze/                         # Scripts for extracting and loading raw data
-│   ├── silver/                         # Scripts for cleaning and transforming data
-│   └── gold/                           # Scripts for creating analytical views (Star Schema)
-│
-├── tests/                              # Test scripts and data quality files
-│   ├── quality_checks_silver.sql       # Data quality validation for the Silver layer
-│   └── quality_checks_gold.sql         # Referential integrity and uniqueness checks for the Gold layer
-│
-├── LICENSE                             # License information for the repository
-└── README.md                           # Project overview and instructions
+├── datasets/ # source CSV files
+├── docs/ # diagrams, data catalog, naming conventions
+├── eda/ # 13 exploratory analysis scripts on the Gold layer
+├── scripts/
+│ ├── 01-init_database.sql
+│ ├── bronze/ # DDL and load procedure
+│ ├── Silver/ # DDL and transformation procedure
+│ └── Gold/ # DDL and reporting views
+├── tests/ # data quality checks for silver and gold
+├── LICENSE
+└── README.md
+```
+
+## Architecture
+
+![Data architecture](docs/data_architecture.png)
+
+## Data flow
+
+![Data flow](docs/data_flow.png)
+
+## Integration model
+
+![Data integration model](docs/data_integration.drawio.png)
+
+## Data mart
+
+![Data mart](docs/data_mart.png)
 
 ```
 
