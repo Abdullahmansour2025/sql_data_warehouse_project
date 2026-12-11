@@ -58,6 +58,9 @@ The Gold layer is structured as a **Star Schema** centered around `gold.fact_sal
 ![Sales Data Mart Star Schema](docs/data_mart.png)
 
 ---
+## EDA
+
+13 exploratory analysis scripts on top of the Gold layer, in `eda/` — exploration, magnitude, ranking, time trends, cumulative, performance, part-to-whole, segmentation, and customer/product reports.
 
 ## Repository structure
 
