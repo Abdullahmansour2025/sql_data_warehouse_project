@@ -86,7 +86,7 @@ sql_data_warehouse_project/
 
 ## Integration model
 
-![Data integration model](docs/data_integration.drawio.png)
+![Data integration model](docs/data_integration.png)
 
 ## Data mart
 
