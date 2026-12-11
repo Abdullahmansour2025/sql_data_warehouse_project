@@ -1,5 +1,7 @@
 # Data Warehouse and Analytics Project
 
+> Built following Data with Baraa's SQL Data Warehouse course, with added data catalog, naming conventions, data quality checks, an EDA layer and a Power BI dashboard.
+> 
 Welcome to the **Data Warehouse and Analytics Project** repository!  
 This project demonstrates a comprehensive data warehousing and analytics solution, from building a modern data warehouse using the **Medallion Architecture** to generating actionable business insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
 
