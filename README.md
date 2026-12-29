@@ -69,7 +69,7 @@ Develop a modern data warehouse using SQL Server to consolidate sales data, enab
 
 The Gold layer is structured as a **Star Schema** centered around `gold.fact_sales` connected to `gold.dim_customers` and `gold.dim_products`:
 
-![Sales Data Mart Star Schema](docs/data_mart.png)
+![Sales Data Mart Star Schema](docs/data_marts.png)
 
 ---
 
